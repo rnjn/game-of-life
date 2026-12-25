@@ -1,9 +1,12 @@
 ## Conway's game of life implementation in Rust.
 This is iteration 1.
 
-It mirrors the Rattle version in `../game-of-life-rattle` line for line, so the two can be compared:
-the same `Grid` API, tests and xorshift `Random`, without Rattle's `#![dialect(Rust)]` attribute
-and Bazel setup.
+It covers the same ground as the Rattle version in `../game-of-life-rattle`, written as idiomatic Rust:
+
+* `rand` seeds the board, so tests pass a seeded `StdRng` and the binary uses `rand::rng()`
+* `Display` renders the grid in place of a `serialise` function
+* iterators and `matches!` in place of index loops
+* `seed` takes any iterator of `(row, col)` pairs
 
 To setup
 
@@ -28,3 +31,5 @@ To compare with the Rattle version
 ```sh
 diff src/lib.rs ../game-of-life-rattle/gol/src/lib.rt
 ```
+
+Commit `ed0e4c4` has a Rust version that matches the Rattle one line for line.
