@@ -1,0 +1,14 @@
+load("@rattle//bazel:rules.bzl", "rattle_library", "rattle_test")
+
+package(default_visibility = ["//visibility:public"])
+
+rattle_library(
+    name = "gol",
+    deps = ["@rattle//library/std"],
+)
+
+rattle_test(
+    name = "gol_test",
+    size = "small",
+    crate = ":gol",
+)

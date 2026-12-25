@@ -1,0 +1,9 @@
+load("@rattle//bazel:rules.bzl", "rattle_binary")
+
+rattle_binary(
+    name = "game_of_life",
+    deps = [
+        "//gol",
+        "@rattle//library/std",
+    ],
+)
